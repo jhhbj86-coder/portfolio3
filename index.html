@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISUAL ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 基础设定 --- */
+        :root {
+            --bg-color: #0f0f0f;
+            --text-color: #e0e0e0;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- 封面 --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            margin-bottom: 100px;
+        }
+
+        .hero h1 {
+            font-family: 'Italiana', serif;
+            font-size: 5rem;
+            letter-spacing: 0.2em;
+            margin: 0;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            color: #666;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            opacity: 0;
+            animation: fadeIn 1.5s 0.5s forwards;
+        }
+
+        /* --- 布局容器 --- */
+        .section-container {
+            max-width: 1600px;
+            margin: 0 auto 150px;
+            display: flex;
+            padding: 0 40px;
+        }
+
+        /* 左侧粘性标题 */
+        .sticky-sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            padding-right: 40px;
+            border-right: 1px solid #222;
+            text-align: right;
+        }
+
+        .cat-index {
+            display: block;
+            font-family: 'Italiana', serif;
+            font-size: 4rem;
+            color: #222;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .cat-title {
+            font-family: 'Italiana', serif;
+            font-size: 2rem;
+            margin: 0;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .cat-desc {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- 右侧画廊系统 --- */
+        .gallery-grid {
+            flex-grow: 1;
+            padding-left: 40px;
+            column-gap: 20px;
+        }
+
+        /* 模式1：标准3列 (适合 Silk, IP, Info) */
+        .mode-standard { column-count: 3; }
+
+        /* 模式2：单列竖排 (适合 Mural, Lacquer) - 解决"竖着放"的需求 */
+        .mode-vertical { column-count: 1; max-width: 900px; }
+
+        /* 模式3：双列大图 (适合 Woodcut, Craft, AI) - 解决"适当放大"的需求 */
+        .mode-large { column-count: 2; }
+
+        .art-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .art-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+            filter: grayscale(30%);
+            transition: filter 0.3s, transform 0.3s;
+            background: #1a1a1a;
+        }
+
+        .art-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Silk中间的填充文字块 */
+        .text-filler {
+            padding: 40px 20px;
+            background: #151515;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #222;
+        }
+        .text-filler h3 {
+            font-family: 'Italiana', serif;
+            font-size: 1.5rem;
+            color: #888;
+            margin: 0 0 10px 0;
+        }
+        .text-filler p {
+            font-size: 0.8rem;
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .art-item.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- 响应式 --- */
+        @media (max-width: 768px) {
+            .section-container { display: block; }
+            .sticky-sidebar { 
+                position: relative; 
+                width: 100%; 
+                text-align: left; 
+                border-right: none;
+                border-bottom: 1px solid #222;
+                margin-bottom: 30px;
+            }
+            .cat-index { display: inline-block; font-size: 2rem; margin-right: 10px; }
+            .cat-title { display: inline-block; font-size: 1.5rem; }
+            
+            /* 手机端全部强制单列 */
+            .gallery-grid { padding-left: 0; column-count: 1 !important; }
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>PORTFOLIO</h1>
+        <p>Selected Works 2024</p>
+    </div>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">01</span>
+            <h2 class="cat-title">Silk Art</h2>
+            <p class="cat-desc">Exploring the fluidity of traditional materials.</p>
+        </div>
+        <div class="gallery-grid mode-standard">
+            <div class="art-item"><img src="images/silk-1.jpg"></div>
+            <div class="art-item"><img src="images/silk-2.jpg"></div>
+            
+            <div class="art-item text-filler">
+                <h3>The Texture</h3>
+                <p>"Silk is not just a material,<br>it is a flow of light and time."</p>
+            </div>
+
+            <div class="art-item"><img src="images/silk-3.jpg"></div>
+            <div class="art-item"><img src="images/silk-4.jpg"></div>
+            <div class="art-item"><img src="images/silk-5.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">02</span>
+            <h2 class="cat-title">Mural</h2>
+            <p class="cat-desc">Spatial Narratives.</p>
+        </div>
+        <div class="gallery-grid mode-vertical">
+            <div class="art-item"><img src="images/mural-1.jpg"></div>
+            <div class="art-item"><img src="images/mural-2.jpg"></div>
+            <div class="art-item"><img src="images/mural-3.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">03</span>
+            <h2 class="cat-title">Lacquer</h2>
+            <p class="cat-desc">Layered Darkness.</p>
+        </div>
+        <div class="gallery-grid mode-vertical">
+            <div class="art-item"><img src="images/lacquer-1.jpg"></div>
+            <div class="art-item"><img src="images/lacquer-2.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">04</span>
+            <h2 class="cat-title">Woodcut</h2>
+            <p class="cat-desc">Contrast & Ink.</p>
+        </div>
+        <div class="gallery-grid mode-large">
+            <div class="art-item"><img src="images/woodcut-1.jpg"></div>
+            <div class="art-item"><img src="images/woodcut-2.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">05</span>
+            <h2 class="cat-title">IP Design</h2>
+            <p class="cat-desc">Character Identity.</p>
+        </div>
+        <div class="gallery-grid mode-standard">
+            <div class="art-item"><img src="images/ip-1.jpg"></div>
+            <div class="art-item"><img src="images/ip-2.jpg"></div>
+            <div class="art-item"><img src="images/ip-3.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">06</span>
+            <h2 class="cat-title">Infographic</h2>
+            <p class="cat-desc">Data Viz.</p>
+        </div>
+        <div class="gallery-grid mode-standard">
+            <div class="art-item"><img src="images/info-1.png"></div>
+            <div class="art-item"><img src="images/info-2.jpg"></div>
+            <div class="art-item"><img src="images/info-3.png"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">07</span>
+            <h2 class="cat-title">Craft</h2>
+            <p class="cat-desc">Handmade Objects.</p>
+        </div>
+        <div class="gallery-grid mode-large">
+            <div class="art-item"><img src="images/craft-1.jpg"></div>
+            <div class="art-item"><img src="images/craft-2.jpg"></div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <div class="sticky-sidebar">
+            <span class="cat-index">08</span>
+            <h2 class="cat-title">AI Gen</h2>
+            <p class="cat-desc">Artificial Intelligence.</p>
+        </div>
+        <div class="gallery-grid mode-large">
+            <div class="art-item"><img src="images/aigc-1.jpg"></div>
+            <div class="art-item"><img src="images/aigc-2.jpg"></div>
+        </div>
+    </section>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.art-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
